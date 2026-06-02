@@ -1,10 +1,49 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from "expo-status-bar";
+import { StyleSheet, Text, View, Pressable } from "react-native";
+import { useState } from "react";
+import DistrictModal from "./components/DistrictModal";
+
 
 export default function App() {
+  const [districtModalVisible, setDistrictModalVisible] = useState(false);
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+      <Text style={styles.title}>CEA Recycling</Text>
+      <Text style={styles.subtitle}>What can I recycle?</Text>
+
+      <View style={styles.buttonContainer}>
+        <Pressable style={styles.mainButton} onPress={() => setDistrictModalVisible(true)}>
+          <Text style={styles.buttonText}>District Search</Text>
+        </Pressable>
+        <Text style={styles.subtitle}>Find out what you can recycle in your district</Text>
+        
+      {/* Show District Modal when districtModalVisible is true  */}
+      <DistrictModal
+        visible={districtModalVisible}
+        onClose={() =>
+          setDistrictModalVisible(false)
+        }
+      />
+        <Pressable style={styles.mainButton}>
+          <Text style={styles.buttonText}>Material Search</Text>
+        </Pressable>
+        <Text style={styles.subtitle}>Find out where a material can be recycled</Text>
+
+        <Pressable style={styles.mainButton}>
+          <Text style={styles.buttonText}>Capture Photo</Text>
+
+        </Pressable>
+        <Text style={styles.subtitle}>Item not listed? Send us a photo!</Text>
+      </View>
+
+      <View style={styles.bottomNav}>
+        <Text style={styles.navText}>Home</Text>
+        <Text style={styles.navText}>About</Text>
+        <Text style={styles.navText}>Instructions</Text>
+        <Text style={styles.navText}>Contact</Text>
+      </View>
+
       <StatusBar style="auto" />
     </View>
   );
@@ -13,8 +52,64 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    padding: 24,
+    paddingTop: 70,
+    backgroundColor: "#f4f8f3",
+  },
+
+  title: {
+    fontSize: 32,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 8,
+  },
+
+  subtitle: {
+    fontSize: 18,
+    textAlign: "center",
+    marginBottom: 40,
+  },
+
+  buttonContainer: {
+    gap: 5,
+  },
+
+  mainButton: {
+    backgroundColor: "#1f8b23",
+    padding: 20,
+    borderRadius: 12,
+    alignItems: "center",
+      // iOS
+  shadowColor: "#000",
+  shadowOffset: {
+    width: 0,
+    height: 4,
+  },
+  shadowOpacity: 0.25,
+  shadowRadius: 4,
+
+  // Android
+  elevation: 5,
+    
+  },
+
+  buttonText: {
+    color: "white",
+    fontSize: 20,
+    fontWeight: "bold",
+  },
+
+  bottomNav: {
+    marginTop: "auto",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    borderTopWidth: 1,
+    borderTopColor: "#cccccc",
+    paddingTop: 16,
+  },
+
+  navText: {
+    fontSize: 13,
+    fontWeight: "600",
   },
 });
