@@ -2,7 +2,7 @@ import { StatusBar } from "expo-status-bar";
 import { StyleSheet, Text, View, Pressable } from "react-native";
 import { useState } from "react";
 import DistrictModal from "./components/DistrictModal";
-
+import { LinearGradient } from "expo-linear-gradient";
 
 export default function App() {
   const [districtModalVisible, setDistrictModalVisible] = useState(false);
@@ -13,26 +13,43 @@ export default function App() {
       <Text style={styles.subtitle}>What can I recycle?</Text>
 
       <View style={styles.buttonContainer}>
-        <Pressable style={styles.mainButton} onPress={() => setDistrictModalVisible(true)}>
+        <Pressable
+          style={({ pressed }) => [
+            styles.mainButton,
+            pressed && styles.buttonPressed,
+          ]}
+          onPress={() => setDistrictModalVisible(true)}
+        >
           <Text style={styles.buttonText}>District Search</Text>
         </Pressable>
-        <Text style={styles.subtitle}>Find out what you can recycle in your district</Text>
-        
-      {/* Show District Modal when districtModalVisible is true  */}
-      <DistrictModal
-        visible={districtModalVisible}
-        onClose={() =>
-          setDistrictModalVisible(false)
-        }
-      />
-        <Pressable style={styles.mainButton}>
+        <Text style={styles.subtitle}>
+          Find out what you can recycle in your district
+        </Text>
+
+        {/* Show District Modal when districtModalVisible is true  */}
+        <DistrictModal
+          visible={districtModalVisible}
+          onClose={() => setDistrictModalVisible(false)}
+        />
+        <Pressable
+          style={({ pressed }) => [
+            styles.mainButton,
+            pressed && styles.buttonPressed,
+          ]}
+        >
           <Text style={styles.buttonText}>Material Search</Text>
         </Pressable>
-        <Text style={styles.subtitle}>Find out where a material can be recycled</Text>
+        <Text style={styles.subtitle}>
+          Find out where a material can be recycled
+        </Text>
 
-        <Pressable style={styles.mainButton}>
+        <Pressable
+          style={({ pressed }) => [
+            styles.mainButton,
+            pressed && styles.buttonPressed,
+          ]}
+        >
           <Text style={styles.buttonText}>Capture Photo</Text>
-
         </Pressable>
         <Text style={styles.subtitle}>Item not listed? Send us a photo!</Text>
       </View>
@@ -79,20 +96,22 @@ const styles = StyleSheet.create({
     padding: 20,
     borderRadius: 12,
     alignItems: "center",
-      // iOS
-  shadowColor: "#000",
-  shadowOffset: {
-    width: 0,
-    height: 4,
-  },
-  shadowOpacity: 0.25,
-  shadowRadius: 4,
+    // iOS
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
 
-  // Android
-  elevation: 5,
-    
+    // Android
+    elevation: 5,
   },
-
+  buttonPressed: {
+    opacity: 0.7,
+    transform: [{ scale: 0.98 }],
+  },
   buttonText: {
     color: "white",
     fontSize: 20,
