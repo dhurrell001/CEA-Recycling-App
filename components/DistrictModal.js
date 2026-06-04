@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   districtButton: {
-    backgroundColor: "#1f8b23",
+    backgroundColor: "#2F5D50",
     padding: 15,
     borderRadius: 12,
     marginBottom: 10,
@@ -144,11 +144,23 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   closeButton: {
-    backgroundColor: "#06b50b",
+    backgroundColor: "#E7ECE8",
     padding: 15,
     borderRadius: 12,
+    borderColoor: "SlateGray",
     marginTop: 20,
     alignItems: "center",
+    // iOS
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.45,
+    shadowRadius: 4,
+
+    // Android
+    elevation: 5,
   },
   closeButtonText: {
     color: "black",
@@ -159,7 +171,7 @@ const styles = StyleSheet.create({
   resultsBox: {
     marginTop: 20,
     padding: 15,
-    backgroundColor: "#eef7ee",
+    backgroundColor: "white",
     borderRadius: 12,
   },
 
@@ -170,7 +182,7 @@ const styles = StyleSheet.create({
   },
 
   resultText: {
-    fontSize: 16,
+    fontSize: 20,
     marginBottom: 6,
   },
 });
