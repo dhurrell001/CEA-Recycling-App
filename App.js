@@ -3,13 +3,31 @@ import { StyleSheet, Text, View, Pressable } from "react-native";
 import { useState } from "react";
 import DistrictModal from "./components/DistrictModal";
 import { LinearGradient } from "expo-linear-gradient";
+import MaterialModal from "./components/MaterialModal";
+import CapturePhotoScreen from "./screens/CapturePhotoScreen";
+import AboutScreen from "./screens/AboutScreen";
+import InstructionsScreen from "./screens/InstructionsScreen";
 
 export default function App() {
   const [districtModalVisible, setDistrictModalVisible] = useState(false);
+  const [materialModalVisible, setMaterialModalVisible] = useState(false);
+  const [currentScreen, setCurrentScreen] = useState("home");
 
+  if (currentScreen === "capture") {
+    return <CapturePhotoScreen onBack={() => setCurrentScreen("home")} />;
+  }
+  if (currentScreen === "about") {
+    return <AboutScreen onBack={() => setCurrentScreen("home")} />;
+  }
+  if (currentScreen === "instructions") {
+    return <InstructionsScreen onBack={() => setCurrentScreen("home")} />;
+  }
+  if (currentScreen === "contact") {
+    return <ContactScreen onBack={() => setCurrentScreen("home")} />;
+  }
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>CEA Recycling</Text>
+      <Text style={styles.title}>CEA RECYCLING</Text>
       <Text style={styles.subtitle}>What can I recycle?</Text>
 
       <View style={styles.buttonContainer}>
@@ -31,34 +49,56 @@ export default function App() {
           visible={districtModalVisible}
           onClose={() => setDistrictModalVisible(false)}
         />
+
         <Pressable
           style={({ pressed }) => [
             styles.mainButton,
             pressed && styles.buttonPressed,
           ]}
+          onPress={() => setMaterialModalVisible(true)}
         >
           <Text style={styles.buttonText}>Material Search</Text>
         </Pressable>
         <Text style={styles.subtitle}>
           Find out where a material can be recycled
         </Text>
-
+        {/* Show Material Modal when materialModalVisible is true  */}
+        <MaterialModal
+          visible={materialModalVisible}
+          onClose={() => setMaterialModalVisible(false)}
+        />
         <Pressable
           style={({ pressed }) => [
             styles.mainButton,
             pressed && styles.buttonPressed,
           ]}
         >
-          <Text style={styles.buttonText}>Capture Photo</Text>
+          <Text
+            style={styles.buttonText}
+            onPress={() => setCurrentScreen("capture")}
+          >
+            Capture Photo
+          </Text>
         </Pressable>
         <Text style={styles.subtitle}>Item not listed? Send us a photo!</Text>
       </View>
 
       <View style={styles.bottomNav}>
-        <Text style={styles.navText}>Home</Text>
-        <Text style={styles.navText}>About</Text>
-        <Text style={styles.navText}>Instructions</Text>
-        <Text style={styles.navText}>Contact</Text>
+        <Pressable onPress={() => setCurrentScreen("home")}>
+          <Text>Home</Text>
+        </Pressable>
+
+        <Pressable onPress={() => setCurrentScreen("about")}>
+          <Text>About</Text>
+        </Pressable>
+
+        <Pressable onPress={() => setCurrentScreen("instructions")}>
+          <Text>Instructions</Text>
+        </Pressable>
+
+        <Pressable onPress={() => setCurrentScreen("contact")}>
+          <Text>Contact</Text>
+        </Pressable>
       </View>
 
       <StatusBar style="auto" />
@@ -71,7 +111,7 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 24,
     paddingTop: 70,
-    backgroundColor: "#f4f8f3",
+    backgroundColor: "#F4F7F2",
   },
 
   title: {
@@ -79,6 +119,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "center",
     marginBottom: 8,
+    color: "#2F5D50",
   },
 
   subtitle: {
@@ -92,7 +133,7 @@ const styles = StyleSheet.create({
   },
 
   mainButton: {
-    backgroundColor: "#1f8b23",
+    backgroundColor: "#2F5D50",
     padding: 20,
     borderRadius: 12,
     alignItems: "center",
@@ -102,7 +143,7 @@ const styles = StyleSheet.create({
       width: 0,
       height: 4,
     },
-    shadowOpacity: 0.25,
+    shadowOpacity: 0.4,
     shadowRadius: 4,
 
     // Android
